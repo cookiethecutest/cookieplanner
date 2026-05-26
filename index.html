@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookie Planner</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Caveat:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-title">✦ Cookie Planner</span>
+    </div>
+    <div class="topbar-center">
+      <span id="current-date"></span>
+    </div>
+    <div class="topbar-right">
+      <button class="top-btn" id="btn-add">+ add date</button>
+      <button class="top-btn" id="btn-stats">stats</button>
+      <button class="top-btn">⚙</button>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <div class="layout">
+
+    <!-- LEFT SIDE -->
+    <div class="col-left">
+
+      <!-- BANNER -->
+      <div class="banner"></div>
+
+      <!-- STAT BOXES -->
+      <div class="stat-cards">
+
+        <div class="stat-card">
+          <div class="stat-label">anniversary</div>
+          <div class="stat-value" id="stat-anniversary">0</div>
+          <div class="stat-sublabel">days away ♡</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">sobriety</div>
+          <div class="stat-value" id="stat-sobriety">0</div>
+          <div class="stat-sublabel">days strong</div>
+          <button class="restart-btn" id="restart-sobriety" title="restart">↺</button>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">habit streak</div>
+          <div class="stat-value" id="stat-streak">0</div>
+          <div class="stat-sublabel">days in a row</div>
+        </div>
+
+      </div>
+
+      <!-- CALENDAR -->
+      <div class="calendar-box">
+        <div class="calendar-header">
+          <button class="cal-nav" id="cal-prev">‹</button>
+          <span id="cal-month-label">April 2026</span>
+          <button class="cal-nav" id="cal-next">›</button>
+        </div>
+        <div class="cal-grid-head">
+          <span>Sun</span><span>Mon</span><span>Tue</span>
+          <span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-legend">
+          <span class="legend-dot pink"></span> date night
+          <span class="legend-dot blue"></span> travel
+          <span class="legend-dot green"></span> done
+        </div>
+      </div>
+
+      <!-- UPCOMING EVENTS -->
+      <div class="events-panel">
+        <div class="panel-header">
+          <span class="panel-title">upcoming</span>
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">all</button>
+            <button class="filter-tab" data-filter="date">date night</button>
+            <button class="filter-tab" data-filter="travel">travel</button>
+          </div>
+        </div>
+        <div class="events-list" id="events-list">
+          <div class="empty-state">no plans yet! click "+ add date" to start ♡</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="col-right">
+
+      <!-- DAILY TO-DO -->
+      <div class="sidebar-block">
+        <div class="browser-bar">
+          <span class="browser-dot dot-red"></span>
+          <span class="browser-dot dot-yellow dot-collapse"></span>
+          <span class="browser-dot dot-green dot-expand"></span>
+          <span class="browser-title">today's to-do</span>
+        </div>
+        <div class="block-content">
+          <div class="todo-list" id="todo-list"></div>
+          <button class="todo-add-btn" id="todo-add">
+            <span class="todo-circle-empty">+</span>
+            <span>add task</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- DAILY HABITS -->
+      <div class="sidebar-block">
+        <div class="browser-bar">
+          <span class="browser-dot dot-red"></span>
+          <span class="browser-dot dot-yellow dot-collapse"></span>
+          <span class="browser-dot dot-green dot-expand"></span>
+          <span class="browser-title">daily habits</span>
+        </div>
+        <div class="block-content">
+          <div class="habit-date-nav">
+            <button class="habit-nav-btn" id="habit-prev-day">◂</button>
+            <span id="habit-date-label">today</span>
+            <button class="habit-nav-btn" id="habit-next-day" disabled>▸</button>
+          </div>
+          <div class="habit-item">
+            <input type="checkbox" id="habit-vitamins" />
+            <label for="habit-vitamins">take vitamins</label>
+          </div>
+          <div class="habit-item">
+            <input type="checkbox" id="habit-water" data-stat="water" />
+            <label for="habit-water">drink water</label>
+          </div>
+          <div class="habit-item">
+            <input type="checkbox" id="habit-exercise" data-stat="exercise" />
+            <label for="habit-exercise">exercise 30 minutes</label>
+          </div>
+          <div class="habit-item">
+            <input type="checkbox" id="habit-reading" data-stat="reading" />
+            <label for="habit-reading">10 minutes of reading</label>
+          </div>
+          <div class="habit-item">
+            <input type="checkbox" id="habit-arabic" />
+            <label for="habit-arabic">practice arabic</label>
+          </div>
+          <div class="habit-item">
+            <input type="checkbox" id="habit-skin" />
+            <label for="habit-skin">nightly skin routine</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- MIDORI TRACKER -->
+      <div class="sidebar-block">
+        <div class="browser-bar">
+          <span class="browser-dot dot-red"></span>
+          <span class="browser-dot dot-yellow dot-collapse"></span>
+          <span class="browser-dot dot-green dot-expand"></span>
+          <span class="browser-title">midori ✦</span>
+        </div>
+        <div class="block-content">
+          <div class="midori-month-label" id="midori-month-label"></div>
+          <div class="midori-wrap">
+            <div class="midori-grid" id="midori-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WATER TRACKER -->
+      <div class="sidebar-block">
+        <div class="browser-bar">
+          <span class="browser-dot dot-red"></span>
+          <span class="browser-dot dot-yellow dot-collapse"></span>
+          <span class="browser-dot dot-green dot-expand"></span>
+          <span class="browser-title">water tracker</span>
+        </div>
+        <div class="block-content water-block">
+          <div class="water-gif-container">
+            <img src="eevee.gif" alt="eevee" id="water-gif" class="water-gif" />
+          </div>
+          <div class="water-oz" id="water-oz">0 fl oz</div>
+          <div class="water-cups" id="water-cups"></div>
+        </div>
+      </div>
+
+      <!-- LOVE NOTE -->
+      <div class="sidebar-block">
+        <div class="browser-bar">
+          <span class="browser-dot dot-red"></span>
+          <span class="browser-dot dot-yellow dot-collapse"></span>
+          <span class="browser-dot dot-green dot-expand"></span>
+          <span class="browser-title">love note</span>
+        </div>
+        <div class="block-content">
+          <textarea class="love-note" id="love-note" placeholder="write a little note..."></textarea>
+          <button class="submit-note-btn" id="submit-note">post note ♡</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ADD EVENT POPUP -->
+  <div class="popup-overlay" id="popup-overlay">
+    <div class="popup">
+      <div class="popup-header">
+        <span class="popup-title">new event ♡</span>
+        <button class="popup-close" id="popup-close">✕</button>
+      </div>
+      <div class="popup-body">
+        <div class="popup-field">
+          <label>event name</label>
+          <input type="text" id="event-name" placeholder="e.g. dinner date" />
+        </div>
+        <div class="popup-field">
+          <label>start date</label>
+          <input type="date" id="event-date" />
+        </div>
+        <div class="popup-field">
+          <label>end date</label>
+          <input type="date" id="event-end-date" />
+        </div>
+        <div class="popup-field">
+          <label>time</label>
+          <input type="time" id="event-time" />
+        </div>
+        <div class="popup-field">
+          <label>type</label>
+          <select id="event-type">
+            <option value="date">date night</option>
+            <option value="travel">travel</option>
+            <option value="other">other</option>
+          </select>
+        </div>
+        <div class="popup-field">
+          <label>color</label>
+          <div class="color-picker" id="color-picker">
+            <div class="color-dot active" data-color="#ffb7c5" style="background:#ffb7c5;"></div>
+            <div class="color-dot" data-color="#b7f0d4" style="background:#b7f0d4;"></div>
+            <div class="color-dot" data-color="#b7d9f0" style="background:#b7d9f0;"></div>
+            <div class="color-dot" data-color="#d4b7f0" style="background:#d4b7f0;"></div>
+            <div class="color-dot" data-color="#f0d4b7" style="background:#f0d4b7;"></div>
+            <div class="color-dot" data-color="#f0f0b7" style="background:#f0f0b7;"></div>
+          </div>
+        </div>
+        <div class="popup-field">
+          <label>notes</label>
+          <textarea id="event-notes" placeholder="any details..."></textarea>
+        </div>
+        <button class="popup-save" id="popup-save">save ♡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CURSOR -->
+  <div id="custom-cursor">
+    <img src="Miffy GIFs/Normal.gif" alt="" id="cursor-img" />
+  </div>
+
+  <!-- STATS MODAL -->
+  <div class="stats-overlay" id="stats-overlay">
+    <div class="stats-modal">
+      <div class="stats-modal-header">
+        <span class="stats-modal-title">✦ your stats</span>
+        <button class="stats-close" id="stats-close">✕</button>
+      </div>
+
+      <!-- Sobriety savings -->
+      <div class="stats-section-title">sobriety savings 💰</div>
+      <div class="stats-savings-card">
+        <div>
+          <div class="stats-savings-amount" id="stats-savings-amount">$0</div>
+          <div style="font-size:10px;color:#3a8a7a;font-weight:600;margin-top:2px;" id="stats-savings-days"></div>
+        </div>
+        <div class="stats-savings-label">saved by staying<br>strong ♡</div>
+      </div>
+
+      <!-- Midori habit stats -->
+      <div class="stats-section-title">midori habits — this week</div>
+      <div id="stats-midori-week"></div>
+
+      <div class="stats-section-title">midori habits — this month</div>
+      <div id="stats-midori-month"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
